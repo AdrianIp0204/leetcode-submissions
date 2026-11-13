@@ -1,0 +1,5 @@
+import pandas as pd
+
+def find_classes(courses: pd.DataFrame) -> pd.DataFrame:
+    CLASS = courses.groupby('class', as_index=False).count()
+    return CLASS.loc[CLASS['student'] >= 5][['class']]
